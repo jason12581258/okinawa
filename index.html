@@ -196,7 +196,7 @@ tabs.innerHTML=days.map((d,i)=>`<button class="${i===currentDay?'active':''}" da
 tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>{currentDay=+b.dataset.day;renderDay()});
 const d=days[currentDay];
 content.innerHTML=`<div class="day-kicker">DAY ${currentDay+1}　/　${d.date}（${d.weekday}）</div><h3>${d.title}</h3><p class="day-desc">${d.desc}</p>`+
-d.stops.map(s=>`<div class="stop"><div class="stop-time">${s[0]}</div><div><div class="stop-title">${s[1]}</div><div class="stop-note">${s[2]}</div><div class="stop-actions"><a target="_blank" rel="noopener" href="${mapUrl(s[1])}">Google 地圖 ↗</a></div></div></div>`).join('');
+d.stops.map(s=>`<div class="stop"><div class="stop-time">${s[0]}</div><div><div class="stop-title">${s[1]}</div><div class="stop-note">${s[2]}</div><div class="stop-actions"><a target="_blank" rel="noopener" href="${mapUrl(s[1])}">Google 地圖 ↗</a>${currentDay===1&&s[1]==='今歸仁麵 Nakijin Soba／古宇利蝦蝦飯'?'<a target="_blank" rel="noopener" href="${mapUrl('今歸仁麵Nakijin Soba')}">今歸仁麵 Nakijin Soba ↗</a><a target="_blank" rel="noopener" href="${mapUrl('古宇利蝦蝦飯')}">古宇利蝦蝦飯 ↗</a>':''}</div></div></div>`).join('');
 document.getElementById('dayRoute').textContent=d.route;
 const routeMap=document.getElementById('dayRouteMap');
 routeMap.hidden=currentDay>3;

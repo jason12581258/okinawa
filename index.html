@@ -207,7 +207,7 @@ if(currentDay<=3){
   routeMap.src=['day1-map.jpg','day2-map.jpg','day3-map.jpg','day4-map.jpg'][currentDay];
   routeMap.alt=`DAY ${currentDay+1} 本日移動重點地圖`;
 }
-const checks=['確認今日景點營業時間','確認停車場位置','確認住宿與入住時間','確認車上油量與導航'];
+const checks=currentDay===4?['確認今日景點營業時間','確認住宿與入住時間']:['確認今日景點營業時間','確認停車場位置','確認住宿與入住時間','確認車上油量與導航'];
 document.getElementById('dailyChecks').innerHTML=checks.map((x,i)=>`<label class="checkrow"><input type="checkbox" data-check="${currentDay}-${i}"> ${x}</label>`).join('');
 document.querySelectorAll('[data-check]').forEach(el=>{el.checked=localStorage.getItem('okinawa-'+el.dataset.check)==='1';el.onchange=()=>localStorage.setItem('okinawa-'+el.dataset.check,el.checked?'1':'0')});
 }
